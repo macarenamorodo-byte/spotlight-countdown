@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Launch of Spotlight</title>
+  <style>
+    body {
+      font-family: sans-serif;
+      text-align: center;
+      padding-top: 50px;
+      background: #f4f4f4;
+    }
+    h1 {
+      font-size: 2.5rem;
+      margin-bottom: 20px;
+    }
+    #countdown {
+      display: flex;
+      justify-content: center;
+      gap: 20px;
+      font-size: 2rem;
+    }
+    .time-box {
+      background: #fff;
+      padding: 20px;
+      border-radius: 10px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.1);
+      min-width: 80px;
+    }
+    .label {
+      display: block;
+      font-size: 0.8rem;
+      color: #555;
+      margin-top: 5px;
+    }
+  </style>
+</head>
+<body>
+  <h1>Launch of Spotlight</h1>
+  <div id="countdown">
+    <div class="time-box"><span id="days">--</span><span class="label">Days</span></div>
+    <div class="time-box"><span id="hours">--</span><span class="label">Hours</span></div>
+    <div class="time-box"><span id="minutes">--</span><span class="label">Minutes</span></div>
+    <div class="time-box"><span id="seconds">--</span><span class="label">Seconds</span></div>
+  </div>
+
+  <script>
+    const targetDate = new Date(Date.UTC(2025, 8, 2, 7, 0, 0)); // Sept 2, 2025 @ 9 AM CEST = 07:00 UTC
+    function updateCountdown() {
+      const now = new Date();
+      const diff = targetDate - now;
+      if (diff <= 0) {
+        document.getElementById("countdown").innerHTML = "<strong>It's live!</strong>";
+        return;
+      }
+      const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+      const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+      const minutes = Math.floor((diff / (1000 * 60)) % 60);
+      const seconds = Math.floor((diff / 1000) % 60);
+      document.getElementById("days").textContent = days;
+      document.getElementById("hours").textContent = hours;
+      document.getElementById("minutes").textContent = minutes;
+      document.getElementById("seconds").textContent = seconds;
+    }
+    updateCountdown();
+    setInterval(updateCountdown, 1000);
+  </script>
+</body>
+</html>
